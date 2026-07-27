@@ -1,6 +1,6 @@
 # API 设计
 
-> [API Design](API-Design-en) | 中文
+> [API Design](API-Design) | 中文
 
 设计原则：统一前缀 `/v1`，JSON 响应，ISO-8601 UTC 时间，UUIDv7/ULID ID，`Authorization: Bearer <token>` 认证。
 
