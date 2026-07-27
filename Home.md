@@ -10,9 +10,9 @@ Aphrodite 是一个移动端优先的端到端加密即时通讯应用，支持�
 
 ## 页面导航
 
-- [架构设计](架构设计) · [Architecture](Architecture-en)
-- [安全模型](安全模型) · [Security Model](Security-Model-en)
-- [开发指南](开发指南) · [Getting Started](Getting-Started-en)
-- [API 设计](API-设计) · [API Design](API-Design-en)
-- [开发路线](开发路线) · [Roadmap](Roadmap-en)
-- [贡献指南](贡献指南) · [Contributing](Contributing-en)
+- [架构设计](架构设计) · [Architecture](Architecture)
+- [安全模型](安全模型) · [Security Model](Security-Model)
+- [开发指南](开发指南) · [Getting Started](Getting-Started)
+- [API 设计](API-设计) · [API Design](API-Design)
+- [开发路线](开发路线) · [Roadmap](Roadmap)
+- [贡献指南](贡献指南) · [Contributing](Contributing)
