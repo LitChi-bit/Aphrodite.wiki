@@ -1,6 +1,6 @@
 # Aphrodite 项目 Wiki
 
-> [English](Home) | 中文
+> [English](Home-en) | 中文
 
 Aphrodite 是一个移动端优先的端到端加密即时通讯应用，支持文字消息、语音消息及实时语音/视频通话。
 
