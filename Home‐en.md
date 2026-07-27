@@ -10,9 +10,9 @@ Aphrodite is a mobile-first end-to-end encrypted instant messaging app, supporti
 
 ## Pages
 
-- [Architecture](Architecture-en) · [中文](Architecture)
-- [Security Model](Security-Model-en) · [中文](Security-Model)
-- [Getting Started](Getting-Started-en) · [中文](Getting-Started)
-- [API Design](API-Design-en) · [中文](API-Design)
-- [Roadmap](Roadmap-en) · [中文](Roadmap)
-- [Contributing](Contributing-en) · [中文](Contributing)
+- [Architecture](Architecture-en) · [架构设计](架构设计)
+- [Security Model](Security-Model-en) · [安全模型](安全模型)
+- [Getting Started](Getting-Started-en) · [开发指南](开发指南)
+- [API Design](API-Design-en) · [API 设计](API-设计)
+- [Roadmap](Roadmap-en) · [开发路线](开发路线)
+- [Contributing](Contributing-en) · [贡献指南](贡献指南)
