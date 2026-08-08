@@ -6,7 +6,9 @@ Aphrodite 是一个移动端优先的端到端加密即时通讯应用，支持�
 
 ## 当前状态
 
-**Sprint 0 — 移动端工程基础（约 80%）** Flutter 工程已搭建，UI 框架完成，核心加密组件开发中。
+**后端**：Go REST API + PostgreSQL — 认证（Ed25519 JWT）、设备管理、MLS KeyPackage 分发、群组状态、限流 — 已完整实现并通过测试。
+**原生层**：Rust/OpenMLS 引擎（RFC 9420）— 设备身份、KeyPackage、群组创建、加解密、成员增删 — 已编译、已测试、通过 FFI 集成。
+**Flutter**：认证流程、聊天 UI（Telegram 风格）、Drift 本地数据库、Riverpod 状态管理、设备管理 — UI 完整。MLS Dart FFI 绑定已就绪。
 
 ## 页面导航
 

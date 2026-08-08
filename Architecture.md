@@ -9,17 +9,23 @@ Flutter Client (mobile-first)
 ├── Presentation     UI layer (screens, widgets, animations)
 ├── Application      Business logic (sender, sync, call control)
 ├── Domain           Models (message, conversation, call contracts)
-├── Infrastructure   HTTP, WebSocket, SQLite, MLS engine
+├── Infrastructure   HTTP, WebSocket, SQLite, MLS FFI
 └── Platform         Adapters (Android/iOS)
 
-Backend (Go)
-├── API Gateway      Auth, routing, rate limiting
-├── Conversation     Chat room management
-├── Message          Ciphertext relay
-├── Key Directory    MLS key directory
-├── Realtime         Push (WebSocket + NATS)
-├── Media Signaling  Call signaling (LiveKit)
-└── Storage          PostgreSQL + Redis + MinIO/LiveKit
+Native Layer (Rust)
+└── aphrodite_openmls  MLS 1.0 engine (RFC 9420)
+    ├── Device Identity    Ed25519 signing keys
+    ├── Group Management   Create, add/remove members, Proposal/Commit
+    ├── Message Encryption AES-128-GCM
+    └── Persistence        SQLite (embedded)
+
+Backend (Go 1.22)
+├── API Gateway      Auth (Ed25519 JWT), routing, rate limiting
+├── Chat             Conversation & message persistence (PostgreSQL)
+├── KeyPackage       Key package distribution
+├── MLS State        Group state & Proposal management
+├── Database         PostgreSQL (7 migrations, 10 tables)
+└── [Planned]        WebSocket, Redis, NATS, LiveKit
 ```
 
 ## Core Principles
@@ -30,28 +36,29 @@ Backend (Go)
 
 ## Client Tech Stack
 
-| Layer | Choice |
-|---|---|
-| UI | Flutter 3.x / Dart 3.x |
-| State | Riverpod |
-| HTTP | Dio |
-| Realtime | WebSocket |
-| Local DB | Drift / SQLite |
-| Secure Store | flutter_secure_storage |
-| E2EE | OpenMLS (RFC 9420) |
-| Audio | record / just_audio |
-| Calls | livekit_client + flutter_webrtc |
+| Layer | Choice | Status |
+|---|---|---|
+| UI | Flutter 3.44 / Dart 3.12 | ✅ |
+| State | Riverpod | ✅ |
+| HTTP | Dio | ✅ |
+| Realtime | WebSocket | ✅ (client) |
+| Local DB | Drift / SQLite | ✅ |
+| Secure Store | flutter_secure_storage | ✅ |
+| E2EE | OpenMLS (RFC 9420) / Rust FFI | ✅ Complete |
+| Audio | record / just_audio | Reserved |
+| Calls | livekit_client + flutter_webrtc | Reserved |
 
 ## Backend Tech Stack
 
-| Component | Choice |
-|---|---|
-| Server | Go 1.24+ |
-| Database | PostgreSQL 16+ |
-| Cache | Redis 7+ |
-| Message Bus | NATS JetStream |
-| Object Store | S3 / MinIO |
-| Media | LiveKit Server |
+| Component | Choice | Status |
+|---|---|---|
+| Server | Go 1.22 + net/http | ✅ |
+| Database | PostgreSQL 16 + pgx | ✅ |
+| Password Hash | bcrypt (golang.org/x/crypto) | ✅ |
+| Cache | Redis 7+ | Planned |
+| Message Bus | NATS JetStream | Planned |
+| Object Store | S3 / MinIO | Planned |
+| Media | LiveKit Server | Planned |
 
 ## UI Design
 
